@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fake News Detector</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            color: white;
+            background: linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+            url('https://images.unsplash.com/photo-1504711434969-e33886168f5c');
+            background-size: cover;
+            padding-top: 70px;
+        }
+
+        nav {
+            background: black;
+            padding: 12px;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 15px;
+            text-decoration: none;
+        }
+
+        textarea {
+            width: 60%;
+            height: 120px;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: red;
+            color: white;
+            border: none;
+            margin-top: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            display: inline-block;
+            border-radius: 10px;
+            background: rgba(0,0,0,0.6);
+            position: relative;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+        }
+
+        .progress {
+            width: 80%;
+            background: #444;
+            border-radius: 10px;
+            margin: 15px auto;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 22px;
+            line-height: 22px;
+            color: white;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        canvas {
+            width: 140px !important;
+            height: 140px !important;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/detect">Detect</a>
+    <a href="/dashboard">Dashboard</a>
+</nav>
+
+<h1 style="text-align:center;">🧠 Fake News Detector</h1>
+
+<form action="/predict" method="POST" style="text-align:center;">
+    <textarea name="news" placeholder="Enter news here..." required></textarea><br>
+    <button type="submit">Check</button>
+</form>
+
+{% if prediction %}
+
+<div class="result">
+
+    <h2>{{ prediction }}</h2>
+
+    <p>📊 Confidence: <b>{{ confidence }}%</b></p>
+
+    <!-- PROGRESS BAR (FIXED) -->
+    <div class="progress">
+        <div id="bar" class="progress-bar"></div>
+    </div>
+
+    <!-- Charts -->
+    <div style="display:flex; gap:20px; justify-content:center;">
+        <canvas id="pie"></canvas>
+        <canvas id="barChart"></canvas>
+    </div>
+
+</div>
+
+<script>
+    // SAFE VALUE HANDLING
+    let conf = Number("{{ confidence }}");
+
+    if (isNaN(conf)) {
+        conf = 50;
+    }
+
+    let fake = conf;
+    let real = 100 - conf;
+
+    // ---------------- PROGRESS BAR ----------------
+    let bar = document.getElementById("bar");
+
+    if ("{{ prediction }}".includes("Fake")) {
+        bar.style.width = fake + "%";
+        bar.style.background = "red";
+        bar.innerText = fake + "% Fake";
+    }
+    else if ("{{ prediction }}".includes("Real")) {
+        bar.style.width = real + "%";
+        bar.style.background = "green";
+        bar.innerText = real + "% Real";
+    }
+    else {
+        bar.style.width = "50%";
+        bar.style.background = "orange";
+        bar.innerText = "Uncertain";
+    }
+
+    // ---------------- PIE CHART ----------------
+    new Chart(document.getElementById('pie'), {
+        type: 'pie',
+        data: {
+            labels: ['Fake', 'Real'],
+            datasets: [{
+                data: [fake, real],
+                backgroundColor: ['#ff4d6d','#00ff99']
+            }]
+        }
+    });
+
+    // ---------------- BAR CHART ----------------
+    new Chart(document.getElementById('barChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Fake', 'Real'],
+            datasets: [{
+                data: [fake, real],
+                backgroundColor: ['#ff4d6d','#00ff99']
+            }]
+        }
+    });
+</script>
+
+{% endif %}
+
+</body>
+</html>

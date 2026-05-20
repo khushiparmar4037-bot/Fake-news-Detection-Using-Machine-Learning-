@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Detect News</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#050b1a,#0b1220,#111827);
+    color:white;
+}
+
+/* NAV */
+.nav{
+    display:flex;
+    justify-content:space-between;
+    padding:15px 30px;
+    background:rgba(0,0,0,0.6);
+    backdrop-filter:blur(10px);
+}
+
+.nav a{
+    color:#cbd5e1;
+    text-decoration:none;
+    margin:0 8px;
+    padding:8px 14px;
+    border-radius:8px;
+    transition:0.3s;
+}
+
+.nav a:hover{
+    background:#22c55e;
+    color:white;
+}
+
+/* MAIN */
+.container{
+    text-align:center;
+    padding:60px 20px;
+}
+
+h1{
+    font-size:42px;
+}
+
+h1 span{
+    color:#38bdf8;
+}
+
+p{
+    color:#94a3b8;
+}
+
+input{
+    padding:14px;
+    width:420px;
+    border:none;
+    border-radius:10px;
+    outline:none;
+    margin-top:15px;
+}
+
+button{
+    padding:12px 22px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+    margin-top:15px;
+    background:linear-gradient(135deg,#22c55e,#16a34a);
+    color:white;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+/* RESULT BOX */
+.result{
+    margin-top:30px;
+    display:inline-block;
+    padding:25px;
+    border-radius:15px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    animation:fade 0.6s ease-in-out;
+}
+
+@keyframes fade{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* BADGES */
+.badge{
+    padding:8px 14px;
+    border-radius:20px;
+    font-weight:bold;
+    display:inline-block;
+    margin-top:10px;
+}
+
+.fake{ background:#ff4d4d; }
+.real{ background:#22c55e; }
+.uncertain{ background:#f59e0b; }
+
+/* BAR */
+.bar{
+    width:300px;
+    height:12px;
+    background:#1e293b;
+    border-radius:10px;
+    margin:15px auto;
+    overflow:hidden;
+}
+
+.fill{
+    height:100%;
+    background:linear-gradient(90deg,#22c55e,#38bdf8);
+    width:0%;
+    transition:width 1s ease;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="nav">
+    <div><b>🛡 Fake News AI</b></div>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/history">History</a>
+        <a href="/contact">Contact</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <h1>⚡ Detect <span>Fake News</span></h1>
+    <p>Paste your news and AI will analyze it instantly</p>
+
+    <form method="POST" action="/predict">
+        <input type="text" name="news" placeholder="Enter news here..." required>
+        <br>
+        <button>🚀 Analyze News</button>
+    </form>
+
+    {% if prediction %}
+
+    <div class="result">
+
+        <h2>{{ prediction }}</h2>
+        <p>📰 News: {{ news }}</p>
+
+        {% if "Fake" in prediction %}
+            <div class="badge fake">❌ FAKE</div>
+        {% elif "Real" in prediction %}
+            <div class="badge real">✔ REAL</div>
+        {% else %}
+            <div class="badge uncertain">⚠ UNCERTAIN</div>
+        {% endif %}
+
+        <p>Confidence Score</p>
+
+        <div class="bar">
+            <div id="barFill" class="fill"></div>
+        </div>
+
+        <p>~ {{ confidence | default(60) }}% Confidence</p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+<script>
+const confidence = { confidence };
+
+setTimeout(() => {
+    const bar = document.getElementById("barFill");
+    if(bar){
+        bar.style.width = confidence + "%";
+    }
+}, 300);
+</script>
+
+</body>
+</html>

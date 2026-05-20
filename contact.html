@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Contact - Fake News AI</title>
+
+<style>
+
+/* ================= BACKGROUND ================= */
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    color:white;
+    overflow-x:hidden;
+
+    background: linear-gradient(-45deg,#050b1a,#0b1220,#111827,#0f172a);
+    background-size:400% 400%;
+    animation:bg 10s ease infinite;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* FLOATING ORBS */
+.orb{
+    position:absolute;
+    width:200px;
+    height:200px;
+    background:rgba(56,189,248,0.15);
+    border-radius:50%;
+    filter:blur(40px);
+    animation:float 8s infinite ease-in-out;
+}
+
+.orb1{top:10%; left:10%;}
+.orb2{bottom:10%; right:15%;}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-30px);}
+    100%{transform:translateY(0);}
+}
+
+/* ================= NAV ================= */
+.nav{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    padding:15px;
+    background:rgba(0,0,0,0.5);
+    backdrop-filter:blur(10px);
+    position:sticky;
+    top:0;
+}
+
+.nav button{
+    padding:10px 16px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.nav button:hover{
+    transform:scale(1.05);
+}
+
+/* ================= BOX ================= */
+.box{
+    width:420px;
+    margin:90px auto;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(12px);
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    border:1px solid rgba(255,255,255,0.1);
+    box-shadow:0 0 30px rgba(0,0,0,0.4);
+    animation:fade 1s ease;
+}
+
+@keyframes fade{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* INPUTS */
+input,textarea{
+    width:100%;
+    margin-top:12px;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    outline:none;
+    background:rgba(255,255,255,0.08);
+    color:white;
+}
+
+textarea{
+    height:100px;
+    resize:none;
+}
+
+/* BUTTON */
+.submit{
+    margin-top:15px;
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+    background:linear-gradient(135deg,#22c55e,#16a34a);
+    color:white;
+    transition:0.3s;
+}
+
+.submit:hover{
+    transform:scale(1.05);
+}
+
+/* MESSAGE */
+.msg{
+    color:#22c55e;
+    margin-top:10px;
+}
+
+/* TITLE */
+h2{
+    margin-bottom:10px;
+    color:#38bdf8;
+}
+
+p{
+    font-size:13px;
+    color:#94a3b8;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING EFFECT -->
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+
+<!-- NAV -->
+<div class="nav">
+    <a href="/dashboard"><button style="background:#00ffd5;">⬅ Dashboard</button></a>
+    <a href="/"><button style="background:#4CAF50;">🏠 Home</button></a>
+    <a href="/history"><button style="background:#38bdf8;">📜 History</button></a>
+    <a href="/logout"><button style="background:#ff4d4d;">🚪 Logout</button></a>
+</div>
+
+<!-- CONTACT BOX -->
+<div class="box">
+
+    <h2>📞 Contact Us</h2>
+    <p>We reply within 24 hours</p>
+
+    <form method="POST" action="/contact">
+
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="message" placeholder="Your Message" required></textarea>
+
+        <button class="submit">Send Message 🚀</button>
+
+    </form>
+
+    {% if msg %}
+        <div class="msg">{{ msg }}</div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

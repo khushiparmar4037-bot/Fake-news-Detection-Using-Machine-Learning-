@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>How it Works</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background:
+        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+        url('https://images.unsplash.com/photo-1504711434969-e33886168f5c');
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+/* NAVBAR */
+.navbar {
+    background: black;
+    padding: 12px;
+    text-align: center;
+}
+
+.navbar a {
+    color: white;
+    margin: 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.navbar a:hover {
+    color: red;
+}
+
+/* CARD */
+.container {
+    display: flex;
+    justify-content: center;
+    padding: 50px;
+}
+
+.card {
+    background: rgba(0,0,0,0.75);
+    padding: 30px;
+    border-radius: 15px;
+    width: 80%;
+    max-width: 800px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+/* BUTTON */
+button {
+    padding: 12px 20px;
+    background: red;
+    border: none;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+button:hover {
+    background: darkred;
+}
+
+/* STEPS */
+.step {
+    background: rgba(255,255,255,0.1);
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    text-align: left;
+}
+
+/* HIDDEN CONTENT */
+#content {
+    display: none;
+    margin-top: 20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <a href="/">Home</a>
+    <a href="/detect">Detect</a>
+    <a href="/about">About</a>
+    <a href="/how">How it Works</a>
+    <a href="/contact">Contact</a>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+<div class="card">
+
+<h1>⚙️ How It Works</h1>
+
+<p>This system detects fake news using Machine Learning + NLP</p>
+
+<button onclick="toggleContent()">🔍 Show Working Steps</button>
+
+<div id="content">
+
+    <div class="step">1️⃣ User enters news text</div>
+    <div class="step">2️⃣ Flask backend receives input</div>
+    <div class="step">3️⃣ Language detection happens</div>
+    <div class="step">4️⃣ Text is cleaned (NLP preprocessing)</div>
+    <div class="step">5️⃣ ML model analyzes data</div>
+    <div class="step">6️⃣ Prediction is generated</div>
+    <div class="step">7️⃣ Result shown (Fake / Real / Uncertain)</div>
+
+    <h3>🧠 Model Used</h3>
+    <p>Logistic Regression / Passive Aggressive + TF-IDF Vectorizer</p>
+
+    <h3>🌐 Multi-Language Support</h3>
+    <p>Google Translator API used for non-English text</p>
+
+    <h3>🎯 Goal</h3>
+    <p>Detect fake news and reduce misinformation using AI</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- SCRIPT -->
+<script>
+function toggleContent() {
+    var content = document.getElementById("content");
+
+    if (content.style.display === "block") {
+        content.style.display = "none";
+    } else {
+        content.style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>

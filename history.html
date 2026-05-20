@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>History - Fake News AI</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#050b1a,#0b1220,#111827);
+    color:white;
+}
+
+.nav{
+    display:flex;
+    justify-content:space-between;
+    padding:15px 25px;
+    background:rgba(0,0,0,0.6);
+}
+
+.nav a{
+    color:white;
+    margin:0 10px;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.nav a:hover{
+    color:#38bdf8;
+}
+
+.container{
+    padding:30px;
+    text-align:center;
+}
+
+table{
+    width:90%;
+    margin:auto;
+    border-collapse:collapse;
+    margin-top:20px;
+    overflow:hidden;
+    border-radius:10px;
+}
+
+th,td{
+    padding:12px;
+    border:1px solid rgba(255,255,255,0.2);
+    text-align:center;
+    word-break:break-word;
+}
+
+th{
+    background:#1e293b;
+}
+
+tr:hover{
+    background:rgba(255,255,255,0.05);
+    transition:0.2s;
+}
+
+.delete-btn{
+    background:#ff3b3b;
+    color:white;
+    padding:6px 12px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.delete-btn:hover{
+    background:#ff0000;
+    transform:scale(1.05);
+}
+
+.empty{
+    margin-top:30px;
+    color:#94a3b8;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="nav">
+    <div><b>🛡 Fake News AI</b></div>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/history">History</a>
+        <a href="/contact">Contact</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+
+<h1>📜 Prediction History</h1>
+
+{% if data and data|length > 0 %}
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>News</th>
+        <th>Result</th>
+        <th>Date & Time</th>
+        <th>Action</th>
+    </tr>
+
+    {% for row in data %}
+    <tr>
+        <td>{{ row.id }}</td>
+        <td>{{ row.news }}</td>
+        <td>{{ row.result }}</td>
+
+        <!-- safe datetime -->
+        <td>{{ row.created_at if row.created_at else "N/A" }}</td>
+
+        <td>
+            <a href="/delete_history/{{ row.id }}"
+               onclick="return confirm('Are you sure you want to delete this?')">
+                <button class="delete-btn">Delete</button>
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% else %}
+
+<p class="empty">⚠ No history found yet</p>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+
+            /* SAME BACKGROUND AS LOGIN */
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+            url("{{ url_for('static', filename='bg.jpg') }}");
+
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        /* NAVBAR */
+        .nav {
+            text-align: center;
+            padding: 15px;
+        }
+
+        .nav button {
+            margin: 5px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* BOX */
+        .box {
+            width: 350px;
+            margin: 100px auto;
+            background: rgba(0,0,0,0.8);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        button.submit {
+            margin-top: 15px;
+            width: 100%;
+            background: #00ffd5;
+            color: black;
+            font-weight: bold;
+        }
+
+        button.submit:hover {
+            background: #00cbb0;
+        }
+
+        .msg {
+            margin-top: 10px;
+            color: #00ffd5;
+        }
+
+        .login-link {
+            margin-top: 15px;
+        }
+
+        .login-link a {
+            color: #00ffd5;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<div class="nav">
+    <a href="/"><button style="background:#4CAF50;">🏠 Home</button></a>
+    <a href="/login"><button style="background:#2196F3;">🔐 Login</button></a>
+</div>
+
+<!-- REGISTER BOX -->
+<div class="box">
+    <h2>📝 Register</h2>
+
+    <form method="POST" action="/register">
+        <input type="email" name="email" placeholder="Enter Email" required>
+        <input type="password" name="password" placeholder="Enter Password" required>
+
+        <button type="submit" class="submit">Register</button>
+    </form>
+
+    {% if msg %}
+        <p class="msg">{{ msg }}</p>
+    {% endif %}
+
+    <div class="login-link">
+        <p>Already have account?</p>
+        <a href="/login">👉 Login Here</a>
+    </div>
+</div>
+
+</body>
+</html>

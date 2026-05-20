@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Contact Panel</title>
+
+<style>
+body {
+    margin:0;
+    font-family: Arial;
+    background:#0f172a;
+    color:white;
+    text-align:center;
+}
+
+.navbar {
+    background:black;
+    padding:12px;
+}
+
+.navbar a {
+    color:white;
+    margin:10px;
+    text-decoration:none;
+}
+
+table {
+    width:90%;
+    margin:20px auto;
+    border-collapse:collapse;
+    background:#1e293b;
+}
+
+th, td {
+    padding:12px;
+    border:1px solid #334155;
+}
+
+th {
+    background:#111827;
+}
+
+.delete-btn {
+    background:red;
+    color:white;
+    padding:8px 14px;
+    border:none;
+    border-radius:6px;
+    text-decoration:none;
+    display:inline-block;
+}
+
+.empty {
+    margin-top:30px;
+    color:#94a3b8;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+    <a href="/dashboard">Dashboard</a>
+    <a href="/history">History</a>
+    <a href="/contact">Contact</a>
+    <a href="/logout">Logout</a>
+</div>
+
+<h2>📩 Contact Messages</h2>
+
+{% if data and data|length > 0 %}
+
+<table>
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Message</th>
+    <th>Action</th>
+</tr>
+
+{% for row in data %}
+<tr>
+    <td>{{ row.id }}</td>
+    <td>{{ row.name }}</td>
+    <td>{{ row.email }}</td>
+    <td>{{ row.message }}</td>
+    <td>
+        <a href="/delete_contact/{{ row.id }}" class="delete-btn"
+           onclick="return confirm('Delete this message?')">
+           Delete
+        </a>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% else %}
+    <p class="empty">No messages found 📭</p>
+{% endif %}
+
+</body>
+</html>

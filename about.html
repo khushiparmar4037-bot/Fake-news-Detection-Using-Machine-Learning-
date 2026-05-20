@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>About</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background:
+    linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+    url('https://images.unsplash.com/photo-1504711434969-e33886168f5c');
+    background-size: cover;
+    color: white;
+}
+
+.navbar {
+    background: rgba(0,0,0,0.9);
+    padding: 15px;
+    text-align: center;
+}
+
+.navbar a {
+    color: white;
+    margin: 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.navbar a:hover {
+    color: #00ffcc;
+}
+
+.title {
+    text-align: center;
+    font-size: 40px;
+    margin-top: 30px;
+    color: #00ffcc;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 30px;
+}
+
+.card {
+    background: rgba(0,0,0,0.7);
+    margin: 15px;
+    padding: 25px;
+    border-radius: 15px;
+    width: 280px;
+    text-align: center;
+}
+
+.big-card {
+    background: rgba(0,0,0,0.7);
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 15px;
+    width: 70%;
+    text-align: center;
+}
+
+.working {
+    background: rgba(0,0,0,0.8);
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 15px;
+    width: 70%;
+    text-align: center;
+    border: 1px solid #00ffcc;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <a href="/">Home</a>
+    <a href="/detect">Detect</a>
+    <a href="/about">About</a>
+</div>
+
+<h1 class="title">About This Project</h1>
+
+<div class="container">
+
+    <div class="card">
+        <h2>🎯 Purpose</h2>
+        <p>
+            The main purpose of this project is to detect fake news
+            and reduce misinformation spreading across social media platforms.
+            It helps users verify the authenticity of news quickly.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>🚀 Features</h2>
+        <p>
+            ✔ Fake / Real Prediction<br>
+            ✔ Machine Learning Model<br>
+            ✔ NLP Text Processing<br>
+            ✔ Simple Web Interface<br>
+            ✔ Fast Real-time Results
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>⚙️ Technology Used</h2>
+        <p>
+            Python, Flask, Machine Learning,<br>
+            Natural Language Processing (NLP),<br>
+            HTML, CSS, Scikit-learn
+        </p>
+    </div>
+
+</div>
+
+<div class="working">
+    <h2>⚙️ Detailed Working Process</h2>
+    <p>
+        1️⃣ User enters a news headline or article in the system.<br><br>
+        2️⃣ The input text is cleaned by removing special characters, links, and unnecessary symbols.<br><br>
+        3️⃣ Natural Language Processing (NLP) converts text into numerical form using vectorization.<br><br>
+        4️⃣ The trained Machine Learning model analyzes patterns in the text.<br><br>
+        5️⃣ The model classifies the news as either <b>Fake</b> or <b>Real</b>.<br><br>
+        6️⃣ The result is displayed instantly to the user on the screen.
+    </p>
+</div>
+
+<div class="big-card">
+    <h2>🧠 Conclusion</h2>
+    <p>
+        This AI-based Fake News Detection System helps users identify misinformation
+        using Machine Learning and NLP techniques. It promotes awareness and
+        supports the fight against fake news in the digital world.
+    </p>
+</div>
+
+</body>
+</html>
